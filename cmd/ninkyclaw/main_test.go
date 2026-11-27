@@ -34,17 +34,17 @@ func TestConcertRows(t *testing.T) {
 		}
 	}
 	// Displays as "Link", with the full URL carried in the OSC 8 escape.
-	if want := "\x1b]8;;https://concert.ee/a/very/long/url/that/must/not/be/wrapped\x1b\\Link\x1b]8;;\x1b\\"; rows[0][7] != want {
-		t.Errorf("read more cell = %q, want %q", rows[0][7], want)
+	if want := "\x1b]8;;https://concert.ee/a/very/long/url/that/must/not/be/wrapped\x1b\\Link\x1b]8;;\x1b\\"; rows[0][6] != want {
+		t.Errorf("read more cell = %q, want %q", rows[0][6], want)
 	}
 	if got := osc8("", "Link"); got != "" {
 		t.Errorf("empty URL should render nothing, got %q", got)
 	}
 	// Single-line fields must not repeat on continuation rows.
-	if !slices.Equal(rows[1], []string{"", "", "", "", "", rows[1][5], "", ""}) {
+	if !slices.Equal(rows[1], []string{"", "", "", "", rows[1][4], "", ""}) {
 		t.Errorf("continuation row carries more than a title: %q", rows[1])
 	}
-	if rows[1][5] == "" {
+	if rows[1][4] == "" {
 		t.Error("continuation row has no title text")
 	}
 }
@@ -106,7 +106,6 @@ func TestWriteHTML(t *testing.T) {
 		"Bach &amp; ",
 		"Oct 1",
 		"bach, organ",
-		"High",
 	} {
 		if !strings.Contains(got, want) {
 			t.Errorf("page is missing %q:\n%s", want, got)

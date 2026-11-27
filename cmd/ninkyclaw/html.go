@@ -39,12 +39,11 @@ td:nth-child(-n+2) { white-space: nowrap; }
 td:last-child { max-width: 20ch; }
 </style>
 <table>
-<tr><th>Date<th>Time<th>Source<th>Rating<th>Keywords<th>Title<th>Ticket
+<tr><th>Date<th>Time<th>Source<th>Keywords<th>Title<th>Ticket
 {{range .}}<tr{{if past .Date}} class="past"{{end}}>
 <td><a href="{{gcal .}}" target="_blank" rel="noopener" title="Add to Google Calendar">&#128197;</a> {{.Date.Format "Jan 2"}}
 <td>{{.RawTime}}
 <td>{{.Source}}
-<td>{{.Rating}}
 <td>{{join .MatchedKeywords ", "}}
 <td>{{if .ReadMoreURL}}<a href="{{.ReadMoreURL}}" target="_blank" rel="noopener">{{.Title}}</a>{{else}}{{.Title}}{{end}}
 <td>{{.TicketPrice}}

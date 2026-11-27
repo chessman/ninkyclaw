@@ -158,7 +158,7 @@ func runConcerts(args []string) {
 }
 
 // headers doubles as the column count: every emitted line has len(headers) cells.
-var headers = []string{"DATE", "TIME", "SOURCE", "RATING", "KEYWORDS", "TITLE", "TICKET", "READ MORE"}
+var headers = []string{"DATE", "TIME", "SOURCE", "KEYWORDS", "TITLE", "TICKET", "READ MORE"}
 
 // Column widths for the free-text columns. Everything else is short and fixed.
 const (
@@ -246,15 +246,14 @@ func concertRows(c model.Concert) [][]string {
 	rows := make([][]string, max(len(title), len(keywords), 1))
 	for i := range rows {
 		rows[i] = make([]string, len(headers))
-		rows[i][4], rows[i][5] = at(keywords, i), at(title, i)
+		rows[i][3], rows[i][4] = at(keywords, i), at(title, i)
 	}
 
 	rows[0][0] = c.Date.Format("2006-01-02")
 	rows[0][1] = c.RawTime
 	rows[0][2] = c.Source
-	rows[0][3] = c.Rating
-	rows[0][6] = c.TicketPrice
-	rows[0][7] = osc8(c.ReadMoreURL, "Link")
+	rows[0][5] = c.TicketPrice
+	rows[0][6] = osc8(c.ReadMoreURL, "Link")
 
 	return rows
 }
